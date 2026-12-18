@@ -1,0 +1,966 @@
+                                                   The Jenner System               06:54 Friday, December 18, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.FAA1              Observations          44
+                          Member Type          DATA                   Variables             8
+                          Engine               PARQUET                Indexes               0
+                          Created              12/18/2026 06:54:44    Observation Length    64
+                          Last Modified        12/18/2026 06:54:44    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    127
+Filename            /tmp/work/r_1b7360a17add4e248a2473f7899b5a62/work/1a83edb1-ce1c-45db-9859-e7a3f5a16a7e/faa1.parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        11918927
+Access Permission   rw-r--r--
+File Size (bytes)   6819
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            1    aircraft        Char      6
+                                            8    distance        Num       8
+                                            2    duration        Num       8
+                                            6    height          Num       8
+                                            3    no_pasg         Num       8
+                                            7    pitch           Num       8
+                                            5    speed_air       Num       8
+                                            4    speed_ground    Num       8
+
+                                                   The Jenner System               06:54 Friday, December 18, 2026     2
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.FAA2              Observations          16
+                          Member Type          DATA                   Variables             7
+                          Engine               PARQUET                Indexes               0
+                          Created              12/18/2026 06:54:44    Observation Length    56
+                          Last Modified        12/18/2026 06:54:44    Deleted Observations  0
+                          Protection                                  Compressed            NO
+                          Data Set Type                               Sorted                NO
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Data Set Page Size  8192
+Max Obs per Page    145
+Filename            /tmp/work/r_1b7360a17add4e248a2473f7899b5a62/work/1a83edb1-ce1c-45db-9859-e7a3f5a16a7e/faa2.parquet
+Release Created     1.5.144
+Host Created        LINUX
+Inode Number        11918928
+Access Permission   rw-r--r--
+File Size (bytes)   5077
+
+
+                                      Alphabetic List of Variables and Attributes
+
+                                            #    Variable        Type    Len
+
+                                            1    aircraft        Char      6
+                                            7    distance        Num       8
+                                            5    height          Num       8
+                                            2    no_pasg         Num       8
+                                            6    pitch           Num       8
+                                            4    speed_air       Num       8
+                                            3    speed_ground    Num       8
+
+                                                   The Jenner System               06:54 Friday, December 18, 2026     3
+
+                                                no_     speed_     speed_
+                Obs    aircraft    duration    pasg     ground      air      height    pitch    distance
+
+                  1     boeing       98.479     53     107.916    109.328    27.419    4.044     3369.84
+                  2     boeing      233.802     69     104.808    103.868    43.883    3.245     3213.99
+                  3     boeing      228.177     78      61.220               21.772    4.596      970.05
+                  4     boeing      247.217     57      73.313               20.344    3.879     1217.32
+                  5     boeing       97.764     49      66.193               47.716    3.619     1595.13
+                  6     boeing      163.740     53      44.394               37.764    3.815      996.87
+                  7     boeing      141.934     46      27.736               24.400    4.368     1323.72
+                  8     boeing      213.779     73      57.427               48.869    4.185     1154.44
+                  9     boeing       65.696     64      92.645     94.735    23.530    5.257     2022.73
+                 10     boeing      249.427     59      62.683               39.918    4.433      934.55
+                 11     boeing      128.938     79     106.934    108.427    30.458    4.842     3203.32
+                 12     boeing      104.866     59      90.207     90.791    28.275    4.723     1880.30
+                 13     boeing      117.020     49      54.729               26.062    4.450      800.14
+                 14     boeing      217.278     57      74.018               41.382    4.853     1579.76
+                 15     boeing      114.194     67      77.418               21.656    4.631     1185.23
+                 16     boeing      160.328     66      87.887               19.450    4.810     1543.39
+                 17     boeing      176.543     55      69.900               11.990    4.459      812.22
+                 18     boeing      109.277     69      79.733               31.059    4.282     1500.71
+                 19     boeing      106.637     66      64.893               29.440    5.017      924.10
+                 20     boeing      124.711     64      72.261               36.318    4.173     1105.25
+                 21     boeing      224.746     59      91.222     92.753    31.364    4.255     2174.70
+                 22     boeing       84.368     51      75.116               34.880    3.931     1270.30
+                 23     boeing       68.202     63      67.956               39.479    4.780     1344.34
+                 24     airbus      143.521     66      78.580               33.750    2.284     1011.34
+                 25     airbus      182.882     76      66.332               30.281    3.468      616.15
+                 26     airbus      178.537     50      77.079               24.834    2.690      880.80
+                 27     airbus      145.170     67     109.611    107.315    27.895    4.215     2781.73
+                 28     airbus      103.091     73      92.995               -3.332    4.831     1567.67
+                 29     airbus      157.167     48     101.839    103.635    23.012    4.943     2524.57
+                 30     airbus      186.224     51      69.923               29.098    4.388     1040.62
+                 31     airbus      203.321     50      64.658               35.122    3.588      789.54
+                 32     airbus      199.579     71      81.554               30.048    3.839     1264.93
+                 33     airbus      145.779     52     111.674    111.332    36.043    3.515     3311.84
+                 34     airbus       49.012     53      82.708               27.062    4.249     1312.67
+                 35     airbus      117.445     60      77.927               18.992    4.122      779.90
+                 36     airbus      214.220     45      72.491               33.228    4.369      748.77
+                 37     airbus      170.422     56      89.870               46.859    3.651     1734.33
+                 38     airbus      163.675     55     113.021    114.878    28.638    4.754     3559.76
+                 39     airbus      117.973     62      88.111               28.395    3.837     1539.76
+                 40     airbus      146.109     57      69.557               34.272    4.878      854.47
+                 41     airbus      154.236     65     102.879    100.669    24.348    2.936     2119.31
+                 42     airbus      302.967     64      70.227               37.418    3.250      847.93
+                 43     airbus      132.271     50      87.917               37.787    3.743     1644.09
+                 44     airbus      146.467     65      72.048               33.337    3.929      739.74
+                 45     boeing                  53     107.916    109.328    27.419    4.044     3369.84
+                 46     boeing                  69     101.656    102.851    27.805    4.117     2987.80
+                 47     boeing                  61      71.052               18.589    4.434     1144.92
+                 48     boeing                  56      85.813               30.745    3.884     1664.22
+                 49     boeing                  70      59.889               32.398    4.026     1050.26
+                 50     boeing                  55      75.014               41.215    4.204     1627.07
+                 51     boeing                  72      49.510               30.856    4.250      827.42
+                 52     boeing                  60      49.168               28.207    3.890      662.17
+                 53     boeing                  44      95.069     96.084    17.377    3.201     2183.80
+                 54     boeing                  65      91.000     91.586    17.641    4.408     1838.57
+                 55     boeing                  58      51.836               18.986    4.827      676.19
+                 56     boeing                  61      98.206     96.033    24.531    4.380     2149.56
+                 57     boeing                  52      46.965               48.836    3.727     1136.02
+                 58     boeing                  47      90.354               14.114    4.040     1593.06
+                 59     boeing                  72      94.271     92.878    33.046    3.786     2351.07
+                 60     boeing                  67      76.532               30.599    4.237     1236.38
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026     4
+                                                Unprocessed merged data
+
+                                                  The MEANS Procedure
+
+  Variable        N   N Miss        Minimum        Maximum           Mean         Median        Std Dev          Range
+  --------------------------------------------------------------------------------------------------------------------
+  duration       44       16     49.0120000    302.9670000    155.3907045    146.2880000     55.1048057    253.9550000
+  no_pasg        60        0     44.0000000     79.0000000     60.0500000     59.5000000      8.8133662     35.0000000
+  speed_ground   60        0     27.7360000    113.0210000     78.9310167     77.2485000     18.8380898     85.2850000
+  speed_air      17       43     90.7910000    114.8780000    101.5582941    102.8510000      7.7516966     24.0870000
+  height         60        0     -3.3320000     48.8690000     29.6146500     29.7440000      9.4743007     52.2010000
+  pitch          60        0      2.2840000      5.2570000      4.1263500      4.1945000      0.5838588      2.9730000
+  distance       60        0    616.1470000   3559.7580000   1571.5102167   1318.1920000    801.2535927   2943.6110000
+  --------------------------------------------------------------------------------------------------------------------
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026     5
+                                                Unprocessed merged data
+
+                                           no_    speed_    speed_
+                       Obs    duration    pasg    ground      air     height    pitch    distance
+
+                        1        16         0        0        43         0        0          0
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026     6
+                                                Unprocessed merged data
+
+                                              Obs    _NAME_          COL1
+
+                                               1     duration         16
+                                               2     no_pasg           0
+                                               3     speed_ground      0
+                                               4     speed_air        43
+                                               5     height            0
+                                               6     pitch             0
+                                               7     distance          0
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026     7
+                                                Unprocessed merged data
+
+                                                                   percent_
+                                            Obs    Variable         missing
+
+                                             1     duration         1.68421
+                                             2     no_pasg          0.00000
+                                             3     speed_ground     0.00000
+                                             4     speed_air        4.52632
+                                             5     height           0.00000
+                                             6     pitch            0.00000
+                                             7     distance         0.00000
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026     8
+                                              Merged data : Unique records
+
+                                                  The MEANS Procedure
+
+  Variable        N   N Miss        Minimum        Maximum           Mean         Median        Std Dev          Range
+  --------------------------------------------------------------------------------------------------------------------
+  duration       44       15     49.0120000    302.9670000    155.3907045    146.2880000     55.1048057    253.9550000
+  no_pasg        59        0     44.0000000     79.0000000     60.1694915     60.0000000      8.8398637     35.0000000
+  speed_ground   59        0     27.7360000    113.0210000     78.4397458     77.0790000     18.6081069     85.2850000
+  speed_air      16       43     90.7910000    114.8780000    101.0726875    101.7600000      7.7342505     24.0870000
+  height         59        0     -3.3320000     48.8690000     29.6518644     30.0480000      9.5512027     52.2010000
+  pitch          59        0      2.2840000      5.2570000      4.1277458      4.2040000      0.5887695      2.9730000
+  distance       59        0    616.1470000   3559.7580000   1541.0301186   1312.6680000    772.2520035   2943.6110000
+  --------------------------------------------------------------------------------------------------------------------
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026     9
+                                              Merged data : Unique records
+
+                                           no_    speed_    speed_
+                       Obs    duration    pasg    ground      air     height    pitch    distance
+
+                        1        15         0        0        43         0        0          0
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026    10
+                                              Merged data : Unique records
+
+                                              Obs    _NAME_          COL1
+
+                                               1     duration         15
+                                               2     no_pasg           0
+                                               3     speed_ground      0
+                                               4     speed_air        43
+                                               5     height            0
+                                               6     pitch             0
+                                               7     distance          0
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    11
+                                              Merged data : Unique records
+
+                                                                   percent_
+                                            Obs    Variable         missing
+
+                                             1     duration         1.76471
+                                             2     no_pasg          0.00000
+                                             3     speed_ground     0.00000
+                                             4     speed_air        5.05882
+                                             5     height           0.00000
+                                             6     pitch            0.00000
+                                             7     distance         0.00000
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    12
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  duration
+
+                                                        Moments
+
+                            N                          44    Sum Weights                 44
+                            Mean               155.390705    Sum Observations      6837.191
+                            Std Deviation      55.1048057    Variance            3036.53961
+                            Skewness           0.41132058    Kurtosis             -0.047045
+                            Uncorrected SS     1193007.13    Corrected SS        130571.203
+                            Coeff Variation    35.4620991    Std Error Mean      8.30736203
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     155.3907     Std Deviation           55.10481
+                                 Median   146.2880     Variance                    3037
+                                 Mode        .         Range                  253.95500
+                                                       Interquartile Range     77.29450
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  18.70518    Pr > |t|    <.0001
+                                    Sign           M        22    Pr >= |M|   <.0001
+                                    Signed Rank    S       495    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       302.967
+                                                 99%            302.967
+                                                 95%            247.217
+                                                 90%            228.177
+                                                 75% Q3         192.901
+                                                 50% Median     146.288
+                                                 25% Q1         115.607
+                                                 10%             97.764
+                                                 5%              68.202
+                                                 1%              49.012
+                                                 0% Min          49.012
+
+
+                                                  Extreme Observations
+ 
+                                       -----Lowest-----        -----Highest-----
+ 
+                                         Value      Obs           Value      Obs
+
+                                        49.012        8         228.177       58
+                                        65.696       45         233.802       53
+                                        68.202       43         247.217       34
+                                        84.368       27         249.427       37
+                                        97.764       26         302.967       14
+
+
+                                                     Missing Values
+ 
+                                                         -----Percent Of-----
+                                          Missing                    Missing
+                                            Value   Count  All Obs       Obs
+
+                                                .      15    25.42    100.00
+
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    13
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  no_pasg
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean               60.1694915    Sum Observations          3550
+                            Std Deviation      8.83986375    Variance            78.1431911
+                            Skewness           0.13494134    Kurtosis            -0.8207163
+                            Uncorrected SS         218134    Corrected SS        4532.30508
+                            Coeff Variation    14.6916045    Std Error Mean      1.15085223
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     60.16949     Std Deviation            8.83986
+                                 Median   60.00000     Variance                78.14319
+                                 Mode     50.00000     Range                   35.00000
+                                                       Interquartile Range     14.00000
+
+                        Note: The mode displayed is the smallest of 10 modes with a count of 3.
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  52.28255    Pr > |t|    <.0001
+                                    Sign           M      29.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       885    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max            79
+                                                 99%                 79
+                                                 95%                 76
+                                                 90%                 72
+                                                 75% Q3              67
+                                                 50% Median          60
+                                                 25% Q1              53
+                                                 10%                 49
+                                                 5%                  46
+                                                 1%                  44
+                                                 0% Min              44
+
+
+                                                  Extreme Observations
+ 
+                                          ----Lowest----        ----Highest---
+ 
+                                          Value      Obs        Value      Obs
+
+                                             44       22           73       20
+                                             45        1           73       57
+                                             46       23           76       21
+                                             47       24           78       58
+                                             48        2           79       59
+
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    14
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                Variable:  speed_ground
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean               78.4397458    Sum Observations      4627.945
+                            Std Deviation      18.6081069    Variance            346.261642
+                            Skewness           -0.1975598    Kurtosis            -0.1702812
+                            Uncorrected SS     383098.004    Corrected SS        20083.1752
+                            Coeff Variation    23.7228037    Std Error Mean      2.42256917
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     78.43975     Std Deviation           18.60811
+                                 Median   77.07900     Variance               346.26164
+                                 Mode       .          Range                   85.28500
+                                                       Interquartile Range     24.89000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  32.37874    Pr > |t|    <.0001
+                                    Sign           M      29.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       885    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max       113.021
+                                                 99%            113.021
+                                                 95%            109.611
+                                                 90%            104.808
+                                                 75% Q3          91.222
+                                                 50% Median      77.079
+                                                 25% Q1          66.332
+                                                 10%             51.836
+                                                 5%              46.965
+                                                 1%              27.736
+                                                 0% Min          27.736
+
+
+                                                  Extreme Observations
+ 
+                                       -----Lowest-----        -----Highest-----
+ 
+                                         Value      Obs           Value      Obs
+
+                                        27.736       23         106.934       59
+                                        44.394       29         107.916       30
+                                        46.965       28         109.611       18
+                                        49.168       40         111.674        7
+                                        49.510       55         113.021        9
+
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    15
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  speed_air
+
+                                                        Moments
+
+                            N                          16    Sum Weights                 16
+                            Mean               101.072687    Sum Observations      1617.163
+                            Std Deviation       7.7342505    Variance            59.8186308
+                            Skewness           0.22811803    Kurtosis             -1.256924
+                            Uncorrected SS      164348.29    Corrected SS        897.279461
+                            Coeff Variation    7.65216666    Std Error Mean      1.93356262
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     101.0727     Std Deviation            7.73425
+                                 Median   101.7600     Variance                59.81863
+                                 Mode        .         Range                   24.08700
+                                                       Interquartile Range     14.06450
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  52.27278    Pr > |t|    <.0001
+                                    Sign           M         8    Pr >= |M|   <.0001
+                                    Signed Rank    S        68    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       114.8780
+                                                99%            114.8780
+                                                95%            114.8780
+                                                90%            111.3320
+                                                75% Q3         107.8710
+                                                50% Median     101.7600
+                                                25% Q1          93.8065
+                                                10%             91.5860
+                                                5%              90.7910
+                                                1%              90.7910
+                                                0% Min          90.7910
+
+
+                                                  Extreme Observations
+ 
+                                       -----Lowest-----        -----Highest-----
+ 
+                                         Value      Obs           Value      Obs
+
+                                        90.791       38         107.315       18
+                                        91.586       46         108.427       59
+                                        92.753       39         109.328       30
+                                        92.878       56         111.332        7
+                                        94.735       45         114.878        9
+
+
+                                                     Missing Values
+ 
+                                                         -----Percent Of-----
+                                          Missing                    Missing
+                                            Value   Count  All Obs       Obs
+
+                                                .      43    72.88    100.00
+
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    16
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                   Variable:  height
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean               29.6518644    Sum Observations       1749.46
+                            Std Deviation      9.55120271    Variance            91.2254731
+                            Skewness           -0.4213637    Kurtosis            1.52408931
+                            Uncorrected SS     57165.8281    Corrected SS        5291.07744
+                            Coeff Variation    32.2111371    Std Error Mean      1.24346068
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     29.65186     Std Deviation            9.55120
+                                 Median   30.04800     Variance                91.22547
+                                 Mode       .          Range                   52.20100
+                                                       Interquartile Range     10.77400
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  23.84624    Pr > |t|    <.0001
+                                    Sign           M      28.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       884    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max        48.869
+                                                 99%             48.869
+                                                 95%             47.716
+                                                 90%             41.382
+                                                 75% Q3          35.122
+                                                 50% Median      30.048
+                                                 25% Q1          24.348
+                                                 10%             18.589
+                                                 5%              14.114
+                                                 1%              -3.332
+                                                 0% Min          -3.332
+
+
+                                                  Extreme Observations
+ 
+                                        -----Lowest-----        -----Highest----
+ 
+                                          Value      Obs          Value      Obs
+
+                                         -3.332       20         43.883       53
+                                         11.990       31         46.859       10
+                                         14.114       24         47.716       26
+                                         17.377       22         48.836       28
+                                         17.641       46         48.869       57
+
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    17
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  pitch
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean               4.12774576    Sum Observations       243.537
+                            Std Deviation      0.58876954    Variance            0.34664957
+                            Skewness           -0.7223482    Kurtosis             0.8642153
+                            Uncorrected SS     1025.36449    Corrected SS        20.1056752
+                            Coeff Variation    14.2637065    Std Error Mean      0.07665127
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     4.127746     Std Deviation            0.58877
+                                 Median   4.204000     Variance                 0.34665
+                                 Mode      .           Range                    2.97300
+                                                       Interquartile Range      0.64400
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  53.85098    Pr > |t|    <.0001
+                                    Sign           M      29.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       885    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                 Level         Quantile
+
+                                                 100% Max         5.257
+                                                 99%              5.257
+                                                 95%              4.943
+                                                 90%              4.842
+                                                 75% Q3           4.459
+                                                 50% Median       4.204
+                                                 25% Q1           3.815
+                                                 10%              3.250
+                                                 5%               2.936
+                                                 1%               2.284
+                                                 0% Min           2.284
+
+
+                                                  Extreme Observations
+ 
+                                         -----Lowest----        ----Highest----
+ 
+                                          Value      Obs         Value      Obs
+
+                                          2.284       17         4.853       35
+                                          2.690        4         4.878       11
+                                          2.936       16         4.943        2
+                                          3.201       22         5.017       47
+                                          3.245       53         5.257       45
+
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    18
+                                              Merged data : Unique records
+
+                                                The UNIVARIATE Procedure
+                                                  Variable:  distance
+
+                                                        Moments
+
+                            N                          59    Sum Weights                 59
+                            Mean               1541.03012    Sum Observations     90920.777
+                            Std Deviation      772.252003    Variance            596373.157
+                            Skewness           1.12297257    Kurtosis            0.46948294
+                            Uncorrected SS      174701299    Corrected SS        34589643.1
+                            Coeff Variation    50.1127132    Std Error Mean      100.538647
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     1541.030     Std Deviation          772.25200
+                                 Median   1312.668     Variance                  596373
+                                 Mode         .        Range                       2944
+                                                       Interquartile Range    945.74300
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  15.32774    Pr > |t|    <.0001
+                                    Sign           M      29.5    Pr >= |M|   <.0001
+                                    Signed Rank    S       885    Pr >= |S|   <.0001
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       3559.758
+                                                99%            3559.758
+                                                95%            3311.837
+                                                90%            2987.804
+                                                75% Q3         1880.295
+                                                50% Median     1312.668
+                                                25% Q1          934.552
+                                                10%             779.897
+                                                5%              676.189
+                                                1%              616.147
+                                                0% Min          616.147
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        616.147       21         3203.32       59
+                                        662.172       40         3213.99       53
+                                        676.189       36         3311.84        7
+                                        739.737       15         3369.84       30
+                                        748.767        1         3559.76        9
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    19
+                                              Merged data : Unique records
+
+                        no_  speed_  speed_                       duration_  height_      speed_        speed_    Over
+ Obs aircraft duration pasg  ground   air   height pitch distance  abnormal abnormal ground_abnormal air_abnormal  Run
+
+   1  airbus   214.220  45   72.491         33.228 4.369   748.77     0         0           0              0        0
+   2  airbus   157.167  48  101.839 103.635 23.012 4.943  2524.57     0         0           0              0        0
+   3  airbus   203.321  50   64.658         35.122 3.588   789.54     0         0           0              0        0
+   4  airbus   178.537  50   77.079         24.834 2.690   880.80     0         0           0              0        0
+   5  airbus   132.271  50   87.917         37.787 3.743  1644.09     0         0           0              0        0
+   6  airbus   186.224  51   69.923         29.098 4.388  1040.62     0         0           0              0        0
+   7  airbus   145.779  52  111.674 111.332 36.043 3.515  3311.84     0         0           0              0        0
+   8  airbus    49.012  53   82.708         27.062 4.249  1312.67     0         0           0              0        0
+   9  airbus   163.675  55  113.021 114.878 28.638 4.754  3559.76     0         0           0              0        0
+  10  airbus   170.422  56   89.870         46.859 3.651  1734.33     0         0           0              0        0
+  11  airbus   146.109  57   69.557         34.272 4.878   854.47     0         0           0              0        0
+  12  airbus   117.445  60   77.927         18.992 4.122   779.90     0         0           0              0        0
+  13  airbus   117.973  62   88.111         28.395 3.837  1539.76     0         0           0              0        0
+  14  airbus   302.967  64   70.227         37.418 3.250   847.93     0         0           0              0        0
+  15  airbus   146.467  65   72.048         33.337 3.929   739.74     0         0           0              0        0
+  16  airbus   154.236  65  102.879 100.669 24.348 2.936  2119.31     0         0           0              0        0
+  17  airbus   143.521  66   78.580         33.750 2.284  1011.34     0         0           0              0        0
+  18  airbus   145.170  67  109.611 107.315 27.895 4.215  2781.73     0         0           0              0        0
+  19  airbus   199.579  71   81.554         30.048 3.839  1264.93     0         0           0              0        0
+  20  airbus   103.091  73   92.995         -3.332 4.831  1567.67     0         1           0              0        0
+  21  airbus   182.882  76   66.332         30.281 3.468   616.15     0         0           0              0        0
+  22  boeing            44   95.069  96.084 17.377 3.201  2183.80               0           0              0        0
+  23  boeing   141.934  46   27.736         24.400 4.368  1323.72     0         0           1              0        0
+  24  boeing            47   90.354         14.114 4.040  1593.06               0           0              0        0
+  25  boeing   117.020  49   54.729         26.062 4.450   800.14     0         0           0              0        0
+  26  boeing    97.764  49   66.193         47.716 3.619  1595.13     0         0           0              0        0
+  27  boeing    84.368  51   75.116         34.880 3.931  1270.30     0         0           0              0        0
+  28  boeing            52   46.965         48.836 3.727  1136.02               0           0              0        0
+  29  boeing   163.740  53   44.394         37.764 3.815   996.87     0         0           0              0        0
+  30  boeing    98.479  53  107.916 109.328 27.419 4.044  3369.84     0         0           0              0        0
+  31  boeing   176.543  55   69.900         11.990 4.459   812.22     0         0           0              0        0
+  32  boeing            55   75.014         41.215 4.204  1627.07               0           0              0        0
+  33  boeing            56   85.813         30.745 3.884  1664.22               0           0              0        0
+  34  boeing   247.217  57   73.313         20.344 3.879  1217.32     0         0           0              0        0
+  35  boeing   217.278  57   74.018         41.382 4.853  1579.76     0         0           0              0        0
+  36  boeing            58   51.836         18.986 4.827   676.19               0           0              0        0
+  37  boeing   249.427  59   62.683         39.918 4.433   934.55     0         0           0              0        0
+  38  boeing   104.866  59   90.207  90.791 28.275 4.723  1880.30     0         0           0              0        0
+  39  boeing   224.746  59   91.222  92.753 31.364 4.255  2174.70     0         0           0              0        0
+  40  boeing            60   49.168         28.207 3.890   662.17               0           0              0        0
+  41  boeing            61   71.052         18.589 4.434  1144.92               0           0              0        0
+  42  boeing            61   98.206  96.033 24.531 4.380  2149.56               0           0              0        0
+  43  boeing    68.202  63   67.956         39.479 4.780  1344.34     0         0           0              0        0
+  44  boeing   124.711  64   72.261         36.318 4.173  1105.25     0         0           0              0        0
+  45  boeing    65.696  64   92.645  94.735 23.530 5.257  2022.73     0         0           0              0        0
+  46  boeing            65   91.000  91.586 17.641 4.408  1838.57               0           0              0        0
+  47  boeing   106.637  66   64.893         29.440 5.017   924.10     0         0           0              0        0
+  48  boeing   160.328  66   87.887         19.450 4.810  1543.39     0         0           0              0        0
+  49  boeing            67   76.532         30.599 4.237  1236.38               0           0              0        0
+  50  boeing   114.194  67   77.418         21.656 4.631  1185.23     0         0           0              0        0
+  51  boeing   109.277  69   79.733         31.059 4.282  1500.71     0         0           0              0        0
+  52  boeing            69  101.656 102.851 27.805 4.117  2987.80               0           0              0        0
+  53  boeing   233.802  69  104.808 103.868 43.883 3.245  3213.99     0         0           0              0        0
+  54  boeing            70   59.889         32.398 4.026  1050.26               0           0              0        0
+  55  boeing            72   49.510         30.856 4.250   827.42               0           0              0        0
+  56  boeing            72   94.271  92.878 33.046 3.786  2351.07               0           0              0        0
+  57  boeing   213.779  73   57.427         48.869 4.185  1154.44     0         0           0              0        0
+  58  boeing   228.177  78   61.220         21.772 4.596   970.05     0         0           0              0        0
+  59  boeing   128.938  79  106.934 108.427 30.458 4.842  3203.32     0         0           0              0        0
+
+                                               Percent of missing values           06:54 Friday, December 18, 2026    20
+                                              Merged data : Unique records
+
+                                          Obs    _NAME_                   COL1
+
+                                           1     duration_abnormal          0
+                                           2     speed_ground_abnormal      1
+                                           3     speed_air_abnormal         0
+                                           4     height_abnormal            1
+                                           5     OverRun                    0
+
+                                             Percentage of abnormal values         06:54 Friday, December 18, 2026    21
+
+                                                                        percent_
+                                        Obs    Variable                 abnormal
+
+                                         1     duration_abnormal         0.00000
+                                         2     speed_ground_abnormal     0.11765
+                                         3     speed_air_abnormal        0.00000
+                                         4     height_abnormal           0.11765
+                                         5     OverRun                   0.00000
+
+                                             Percentage of abnormal values         06:54 Friday, December 18, 2026    22
+
+                                                no_     speed_     speed_
+                Obs    aircraft    duration    pasg     ground      air      height    pitch    distance
+
+                  1     airbus      214.220     45      72.491               33.228    4.369      748.77
+                  2     airbus      157.167     48     101.839    103.635    23.012    4.943     2524.57
+                  3     airbus      203.321     50      64.658               35.122    3.588      789.54
+                  4     airbus      178.537     50      77.079               24.834    2.690      880.80
+                  5     airbus      132.271     50      87.917               37.787    3.743     1644.09
+                  6     airbus      186.224     51      69.923               29.098    4.388     1040.62
+                  7     airbus      145.779     52     111.674    111.332    36.043    3.515     3311.84
+                  8     airbus       49.012     53      82.708               27.062    4.249     1312.67
+                  9     airbus      163.675     55     113.021    114.878    28.638    4.754     3559.76
+                 10     airbus      170.422     56      89.870               46.859    3.651     1734.33
+                 11     airbus      146.109     57      69.557               34.272    4.878      854.47
+                 12     airbus      117.445     60      77.927               18.992    4.122      779.90
+                 13     airbus      117.973     62      88.111               28.395    3.837     1539.76
+                 14     airbus      302.967     64      70.227               37.418    3.250      847.93
+                 15     airbus      146.467     65      72.048               33.337    3.929      739.74
+                 16     airbus      154.236     65     102.879    100.669    24.348    2.936     2119.31
+                 17     airbus      143.521     66      78.580               33.750    2.284     1011.34
+                 18     airbus      145.170     67     109.611    107.315    27.895    4.215     2781.73
+                 19     airbus      199.579     71      81.554               30.048    3.839     1264.93
+                 20     airbus      182.882     76      66.332               30.281    3.468      616.15
+                 21     boeing                  44      95.069     96.084    17.377    3.201     2183.80
+                 22     boeing                  47      90.354               14.114    4.040     1593.06
+                 23     boeing      117.020     49      54.729               26.062    4.450      800.14
+                 24     boeing       97.764     49      66.193               47.716    3.619     1595.13
+                 25     boeing       84.368     51      75.116               34.880    3.931     1270.30
+                 26     boeing                  52      46.965               48.836    3.727     1136.02
+                 27     boeing      163.740     53      44.394               37.764    3.815      996.87
+                 28     boeing       98.479     53     107.916    109.328    27.419    4.044     3369.84
+                 29     boeing      176.543     55      69.900               11.990    4.459      812.22
+                 30     boeing                  55      75.014               41.215    4.204     1627.07
+                 31     boeing                  56      85.813               30.745    3.884     1664.22
+                 32     boeing      247.217     57      73.313               20.344    3.879     1217.32
+                 33     boeing      217.278     57      74.018               41.382    4.853     1579.76
+                 34     boeing                  58      51.836               18.986    4.827      676.19
+                 35     boeing      249.427     59      62.683               39.918    4.433      934.55
+                 36     boeing      104.866     59      90.207     90.791    28.275    4.723     1880.30
+                 37     boeing      224.746     59      91.222     92.753    31.364    4.255     2174.70
+                 38     boeing                  60      49.168               28.207    3.890      662.17
+                 39     boeing                  61      71.052               18.589    4.434     1144.92
+                 40     boeing                  61      98.206     96.033    24.531    4.380     2149.56
+                 41     boeing       68.202     63      67.956               39.479    4.780     1344.34
+                 42     boeing      124.711     64      72.261               36.318    4.173     1105.25
+                 43     boeing       65.696     64      92.645     94.735    23.530    5.257     2022.73
+                 44     boeing                  65      91.000     91.586    17.641    4.408     1838.57
+                 45     boeing      106.637     66      64.893               29.440    5.017      924.10
+                 46     boeing      160.328     66      87.887               19.450    4.810     1543.39
+                 47     boeing                  67      76.532               30.599    4.237     1236.38
+                 48     boeing      114.194     67      77.418               21.656    4.631     1185.23
+                 49     boeing      109.277     69      79.733               31.059    4.282     1500.71
+                 50     boeing                  69     101.656    102.851    27.805    4.117     2987.80
+                 51     boeing      233.802     69     104.808    103.868    43.883    3.245     3213.99
+                 52     boeing                  70      59.889               32.398    4.026     1050.26
+                 53     boeing                  72      49.510               30.856    4.250      827.42
+                 54     boeing                  72      94.271     92.878    33.046    3.786     2351.07
+                 55     boeing      213.779     73      57.427               48.869    4.185     1154.44
+                 56     boeing      228.177     78      61.220               21.772    4.596      970.05
+                 57     boeing      128.938     79     106.934    108.427    30.458    4.842     3203.32
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026    23
+                                                    Clean data_Final
+
+                                                  The MEANS Procedure
+
+  Variable        N   N Miss        Minimum        Maximum           Mean         Median        Std Dev          Range
+  --------------------------------------------------------------------------------------------------------------------
+  duration       42       15     49.0120000    302.9670000    156.9563333    150.3515000     55.7765383    253.9550000
+  no_pasg        57        0     44.0000000     79.0000000     60.1929825     60.0000000      8.6260374     35.0000000
+  speed_ground   57        0     44.3940000    113.0210000     79.0739298     77.0790000     17.5649434     68.6270000
+  speed_air      16       41     90.7910000    114.8780000    101.0726875    101.7600000      7.7342505     24.0870000
+  height         57        0     11.9900000     48.8690000     30.3226667     30.2810000      8.6084587     36.8790000
+  pitch          57        0      2.2840000      5.2570000      4.1111930      4.1850000      0.5906680      2.9730000
+  distance       57        0    616.1470000   3559.7580000   1544.3753509   1270.3030000    785.3692300   2943.6110000
+  --------------------------------------------------------------------------------------------------------------------
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026    24
+                                                    Clean data_Final
+
+                                           no_    speed_    speed_
+                       Obs    duration    pasg    ground      air     height    pitch    distance
+
+                        1        15         0        0        41         0        0          0
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026    25
+                                                    Clean data_Final
+
+                                              Obs    _NAME_          COL1
+
+                                               1     duration         15
+                                               2     no_pasg           0
+                                               3     speed_ground      0
+                                               4     speed_air        41
+                                               5     height            0
+                                               6     pitch             0
+                                               7     distance          0
+
+                                         Percent of missing values : data_Final                                       26
+                                                                                   06:54 Friday, December 18, 2026
+
+                                                                   percent_
+                                            Obs    Variable         missing
+
+                                             1     duration         1.76471
+                                             2     no_pasg          0.00000
+                                             3     speed_ground     0.00000
+                                             4     speed_air        5.05882
+                                             5     height           0.00000
+                                             6     pitch            0.00000
+                                             7     distance         0.00000
+
+                                         Percent of missing values : data_Final                                       27
+                                                                                   06:54 Friday, December 18, 2026
+
+                                                  The MEANS Procedure
+
+                                       Variable          t Value        Pr > |t|
+                                       -----------------------------------------
+                                       speed_air      52.2727768    2.169847E-18
+                                       distance       14.8462376    4.559439E-21
+                                       -----------------------------------------
+
+                                                   Summary Statistics              06:54 Friday, December 18, 2026    28
+                                                    Clean data_Final
+
+--------------------------------------------------- aircraft=airbus ----------------------------------------------------
+
+                                                  The MEANS Procedure
+
+  Variable        N   N Miss        Minimum        Maximum           Mean         Median        Std Dev          Range
+  --------------------------------------------------------------------------------------------------------------------
+  duration       20        0     49.0120000    302.9670000    162.8488500    155.7015000     49.2644807    253.9550000
+  no_pasg        20        0     45.0000000     76.0000000     58.1500000     56.5000000      8.5117566     31.0000000
+  speed_ground   20        0     64.6580000    113.0210000     84.4003000     80.0670000     15.6977711     48.3630000
+  speed_air       5       15    100.6690000    114.8780000    107.5658000    107.3150000      5.7169151     14.2090000
+  height         20        0     18.9920000     46.8590000     31.0209500     30.1645000      6.2521308     27.8670000
+  pitch          20        0      2.2840000      4.9430000      3.8324000      3.8380000      0.7020794      2.6590000
+  distance       20        0    616.1470000   3559.7580000   1505.1112000   1152.7740000    900.0157345   2943.6110000
+  --------------------------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------- aircraft=boeing ----------------------------------------------------
+
+  Variable        N   N Miss        Minimum        Maximum           Mean         Median        Std Dev          Range
+  --------------------------------------------------------------------------------------------------------------------
+  duration       22       15     65.6960000    249.4270000    151.5995000    126.8245000     61.7650616    183.7310000
+  no_pasg        37        0     44.0000000     79.0000000     61.2972973     61.0000000      8.5986590     35.0000000
+  speed_ground   37        0     44.3940000    107.9160000     76.1948108     75.0140000     18.0442630     63.5220000
+  speed_air      11       26     90.7910000    109.3280000     98.1212727     96.0330000      6.7817778     18.5370000
+  height         37        0     11.9900000     48.8690000     29.9452162     30.4580000      9.7070914     36.8790000
+  pitch          37        0      3.2010000      5.2570000      4.2618919      4.2500000      0.4648054      2.0560000
+  distance       37        0    662.1720000   3369.8360000   1565.5992162   1344.3400000    728.4502576   2707.6640000
+  --------------------------------------------------------------------------------------------------------------------
+

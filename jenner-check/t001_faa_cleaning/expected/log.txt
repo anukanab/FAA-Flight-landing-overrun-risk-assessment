@@ -1,0 +1,495 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /*Chapter 1 code : Data exploration and cleaning */
+4
+5          /* sample rows from FAA1.xls inlined in place of PROC IMPORT */
+6          DATA WORK.FAA1;
+7            INFILE DATALINES;
+8            INPUT aircraft :$6. duration no_pasg speed_ground speed_air height pitch distance;
+9          DATALINES;
+54         ;
+55         RUN;
+
+NOTE: The data set WORK.FAA1 has 44 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         PROC CONTENTS data=FAA1;
+57         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         /* sample rows from FAA2.xls inlined in place of PROC IMPORT */
+60         DATA WORK.FAA2;
+61           INFILE DATALINES;
+62           INPUT aircraft :$6. no_pasg speed_ground speed_air height pitch distance;
+63         DATALINES;
+80         ;
+81         RUN;
+
+NOTE: The data set WORK.FAA2 has 16 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82         PROC CONTENTS data=FAA2;
+83         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         Data FAA_merged;
+86         SET FAA1 FAA2;
+87         Run;
+
+NOTE: There were 44 observations read from the data set WORK.FAA1.
+NOTE: There were 16 observations read from the data set WORK.FAA2.
+NOTE: The data set WORK.FAA_MERGED has 60 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+88         options missing = ' '; /*deleting all empty rows*/
+NOTE: Option MISSING changed to  .
+89         data FAA;
+90            set FAA_merged;
+91            if missing(cats(of _all_)) then delete;
+92         run;
+
+NOTE: There were 60 observations read from the data set WORK.FAA_MERGED.
+NOTE: The data set WORK.FAA has 60 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+93         PROC PRINT data=faa;
+94         Run;
+
+NOTE: There were 60 observations read from the data set WORK.FAA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         /*Summary statistics*/
+97         Title1 "Summary Statistics";
+98         Title2 "Unprocessed merged data";
+99         options nolabel;
+100        PROC Means DATA=FAA N nmiss MIN MAX MEAN MEDIAN STDDEV RANGE;
+101          VAR duration no_pasg speed_ground speed_air height pitch distance;
+102        Run;
+NOTE: There were 60 observations read from the data set WORK.FAA.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103        PROC Means DATA=FAA noprint;
+104          output out=missings (drop=_type_ _FREQ_) nmiss= ;
+105        RUN ;
+NOTE: There were 60 observations read from the data set WORK.FAA.
+NOTE: The data set WORK.MISSINGS has 1 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106        proc print data=missings;
+107
+108        proc transpose data=missings
+
+NOTE: There were 1 observations read from the data set WORK.MISSINGS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109                       out= missings;
+110        run;
+NOTE: The data set WORK.MISSINGS has 7 observations and 2 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+111        proc print data= missings;
+112        run;
+
+NOTE: There were 7 observations read from the data set WORK.MISSINGS.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113        Data FAA_missing;
+114         set missings (rename=(_NAME_=Variable));
+115         percent_missing=(COL1/950)*100;
+116         drop COL1;
+117        run;
+
+NOTE: There were 7 observations read from the data set WORK.MISSINGS.
+NOTE: The data set WORK.FAA_MISSING has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+118        proc print data=faa_missing;
+119        Title1 "Percent of missing values";
+120        Title2 "Unprocessed merged data";
+121        run;
+
+NOTE: There were 7 observations read from the data set WORK.FAA_MISSING.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+122
+123        /*Check duplicate data*/
+124        Proc sort data=FAA dupout=duplicate nodupkey;
+125        by aircraft no_pasg speed_ground speed_air height pitch distance;
+126        run;
+NOTE: There were 60 observations read from the data set WORK.FAA.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.FAA has 59 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+127
+128        /*Remove duplicate data*/
+129        Proc sort data=FAA out=FAA_unique nodupkey;
+130        by aircraft no_pasg speed_ground speed_air height pitch distance; /* Since there is no duration column in FAA2, I am ignoring that column here*/
+131        run;
+NOTE: There were 59 observations read from the data set WORK.FAA.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.FAA_UNIQUE has 59 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132
+133        /*Check for summary statistics again*/
+134        Title1 "Summary Statistics";
+135        Title2 "Merged data : Unique records";
+136        options nolabel;
+137        PROC Means DATA=FAA_unique N nmiss MIN MAX MEAN MEDIAN STDDEV RANGE;
+138          VAR duration no_pasg speed_ground speed_air height pitch distance;
+139        RUN ;
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+140        PROC Means DATA=FAA_unique noprint;
+141          output out=missings_unique (drop=_type_ _FREQ_) nmiss= ;
+142        RUN ;
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE.
+NOTE: The data set WORK.MISSINGS_UNIQUE has 1 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+143        proc print data=missings_unique;
+144
+145        proc transpose data=missings_unique
+
+NOTE: There were 1 observations read from the data set WORK.MISSINGS_UNIQUE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146                       out= missings_unique;
+147        run;
+NOTE: The data set WORK.MISSINGS_UNIQUE has 7 observations and 2 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+148        proc print data= missings_unique;
+149        run;
+
+NOTE: There were 7 observations read from the data set WORK.MISSINGS_UNIQUE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+150        Data FAA_missing_unique;
+151         set missings_unique (rename=(_NAME_=Variable));
+152         percent_missing=(COL1/850)*100;
+153         drop COL1;
+154        run;
+
+NOTE: There were 7 observations read from the data set WORK.MISSINGS_UNIQUE.
+NOTE: The data set WORK.FAA_MISSING_UNIQUE has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+155        proc print data=faa_missing_unique;
+156        Title1 "Percent of missing values";
+157        Title2 "Merged data : Unique records";
+158        run;
+
+NOTE: There were 7 observations read from the data set WORK.FAA_MISSING_UNIQUE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+159
+160        PROC univariate data=faa_unique;
+161        Run;   /*Check for distribution and abnormal values*/
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162
+163        /*percent of abnormal values*/
+164        Data FAA_unique_clean;
+165        Set FAA_unique;
+166        IF duration < 40 and duration ^=.  Then duration_abnormal = 1;
+167        IF duration >= 40 Then duration_abnormal = 0;
+168        IF height < 6 and height ^=.  THEN height_abnormal = 1;
+169        ELSE height_abnormal = 0;
+170        IF 0 < speed_ground < 30 or speed_ground > 140 Then speed_ground_abnormal = 1;
+171        ELSE speed_ground_abnormal = 0;
+172        IF 0 < speed_air < 30 or speed_air > 140 then speed_air_abnormal = 1;
+173        ELSE speed_air_abnormal = 0;
+174        IF distance > 6000 then OverRun = 1;
+175        ELSE OverRun = 0;
+176        Run;
+NOTE: A missing value is less than every number, so comparisons were true for missing
+      values. To leave them out, write "not missing(x) and" before the comparison.
+      Each place is given by: (Number of times) at (Line):(Column).
+      43 at 172:18
+
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE.
+NOTE: The data set WORK.FAA_UNIQUE_CLEAN has 59 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+177        PROC print data=FAA_unique_clean;
+178        Run;
+
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+179        proc summary data= faa_unique_clean;
+180        var duration_abnormal speed_ground_abnormal speed_air_abnormal height_abnormal OverRun;
+181        output out=total (drop=_type_ _FREQ_) sum=;
+182        run;
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: The data set WORK.TOTAL has 1 observations and 5 variables.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183        proc transpose data = total
+184                       out = total;
+185        run;
+NOTE: The data set WORK.TOTAL has 5 observations and 2 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+186        proc print data = total;
+187        run;
+
+NOTE: There were 5 observations read from the data set WORK.TOTAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+188        Data total_abPCN;
+189         set total;
+190         rename _NAME_=Variable;
+191         percent_abnormal = (COL1/850)*100;
+192         drop COL1;
+193        run;
+
+NOTE: There were 5 observations read from the data set WORK.TOTAL.
+NOTE: The data set WORK.TOTAL_ABPCN has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+194        proc print data = total_abPCN;
+195        Title "Percentage of abnormal values";
+196        run;
+
+NOTE: There were 5 observations read from the data set WORK.TOTAL_ABPCN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+197
+198        /*Delete abnormal observations*/
+199        Data FAA_unique_clean;
+200        Set FAA_unique;
+201        IF duration < 40 and duration ^=.  then delete;
+202        IF height < 6 and height ^=.  then delete;
+203        IF speed_ground < 30 and speed_ground ^=.  then delete;
+204        IF speed_ground > 140 then delete;
+205        IF speed_air < 30 and speed_air ^=.  then delete;
+206        IF speed_air > 140 then delete;
+207        IF distance > 6000 then delete;
+208        Run;
+
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE.
+NOTE: The data set WORK.FAA_UNIQUE_CLEAN has 57 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+209        PROC print data = FAA_unique_clean;
+210        Run;
+
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+211        proc summary data = faa_unique_clean;
+212        var duration no_pasg speed_ground speed_air height pitch distance;
+213        run;
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: PROCEDURE SUMMARY used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+214
+215        Title1 "Summary Statistics";
+216        Title2 "Clean data_Final";
+217        options nolabel;
+218        PROC Means DATA = FAA_unique_clean N nmiss MIN MAX MEAN MEDIAN STDDEV RANGE;
+219          VAR duration no_pasg speed_ground speed_air height pitch distance;
+220        RUN ;
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+221        PROC Means DATA=FAA_unique_clean noprint;
+222          output out=missings_unique_clean (drop=_type_ _FREQ_) nmiss= ;
+223        RUN ;
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: The data set WORK.MISSINGS_UNIQUE_CLEAN has 1 observations and 7 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+224        proc print data=missings_unique_clean;
+225
+226        proc transpose data=missings_unique_clean
+
+NOTE: There were 1 observations read from the data set WORK.MISSINGS_UNIQUE_CLEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+227                       out= missings_unique_clean;
+228        run;
+NOTE: The data set WORK.MISSINGS_UNIQUE_CLEAN has 7 observations and 2 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+229        proc print data= missings_unique_clean;
+230        run;
+
+NOTE: There were 7 observations read from the data set WORK.MISSINGS_UNIQUE_CLEAN.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+231        Data FAA_missing_unique_clean;
+232         set missings_unique_clean (rename=(_NAME_=Variable));
+233         percent_missing=(COL1/831)*100;
+234         drop COL1;
+235        run;
+
+NOTE: There were 7 observations read from the data set WORK.MISSINGS_UNIQUE_CLEAN.
+NOTE: The data set WORK.FAA_MISSING_UNIQUE_CLEAN has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+236        proc print data=faa_missing_unique;
+237        Title1 "Percent of missing values : data_Final";
+238        run;
+
+NOTE: There were 7 observations read from the data set WORK.FAA_MISSING_UNIQUE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+239
+240        PROC MEANS data = faa_unique_clean T PRT ;
+241        VAR speed_air distance; /*normality check*/
+242        Run;
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+243
+244        /*Check for differences between aircraft models*/
+245        Title1 "Summary Statistics";
+246        Title2 "Clean data_Final";
+247        options nolabel;
+248        PROC Means DATA = FAA_unique_clean N nmiss MIN MAX MEAN MEDIAN STDDEV RANGE;
+249          VAR duration no_pasg speed_ground speed_air height pitch distance;
+250          By aircraft;
+251        RUN ;
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

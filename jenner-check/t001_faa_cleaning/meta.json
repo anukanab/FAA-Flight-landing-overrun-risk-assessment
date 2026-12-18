@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_faa_cleaning",
+  "source_file": "FAA.sas",
+  "source_blob_sha": "06b8a8a1a3016d90920c6fcd46623f06ab952859",
+  "source_commit": "6caa36307dad70b7421eb7f94fff39b3943ed4dd",
+  "notes": "Chapter 1 of FAA.sas: merge FAA1/FAA2, missing-value tables, de-duplication, abnormal-value flags and removal, summary statistics. PROC IMPORT of the xls sheets replaced by inline sample rows (44 from FAA1, 16 from FAA2); the histogram/probplot PROC UNIVARIATE step is not part of this bundle."
+}

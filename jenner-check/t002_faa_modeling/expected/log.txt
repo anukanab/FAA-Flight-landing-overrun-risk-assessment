@@ -1,0 +1,217 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /*Chapter 1 code : Data exploration and cleaning */
+4
+5          /* sample rows from FAA1.xls inlined in place of PROC IMPORT */
+6          DATA WORK.FAA1;
+7            INFILE DATALINES;
+8            INPUT aircraft :$6. duration no_pasg speed_ground speed_air height pitch distance;
+9          DATALINES;
+54         ;
+55         RUN;
+
+NOTE: The data set WORK.FAA1 has 44 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         PROC CONTENTS data=FAA1;
+57         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58
+59         /* sample rows from FAA2.xls inlined in place of PROC IMPORT */
+60         DATA WORK.FAA2;
+61           INFILE DATALINES;
+62           INPUT aircraft :$6. no_pasg speed_ground speed_air height pitch distance;
+63         DATALINES;
+80         ;
+81         RUN;
+
+NOTE: The data set WORK.FAA2 has 16 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+82         PROC CONTENTS data=FAA2;
+83         RUN;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+84
+85         Data FAA_merged;
+86         SET FAA1 FAA2;
+87         Run;
+
+NOTE: There were 44 observations read from the data set WORK.FAA1.
+NOTE: There were 16 observations read from the data set WORK.FAA2.
+NOTE: The data set WORK.FAA_MERGED has 60 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+88         options missing = ' '; /*deleting all empty rows*/
+NOTE: Option MISSING changed to  .
+89         data FAA;
+90            set FAA_merged;
+91            if missing(cats(of _all_)) then delete;
+92         run;
+
+NOTE: There were 60 observations read from the data set WORK.FAA_MERGED.
+NOTE: The data set WORK.FAA has 60 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93         PROC PRINT data=faa;
+94         Run;
+
+NOTE: There were 60 observations read from the data set WORK.FAA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95
+96         /*Check duplicate data*/
+97         Proc sort data=FAA dupout=duplicate nodupkey;
+98         by aircraft no_pasg speed_ground speed_air height pitch distance;
+99         run;
+NOTE: There were 60 observations read from the data set WORK.FAA.
+NOTE: 1 duplicate observations were output to DUPOUT dataset.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.FAA has 59 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100
+101        /*Remove duplicate data*/
+102        Proc sort data=FAA out=FAA_unique nodupkey;
+103        by aircraft no_pasg speed_ground speed_air height pitch distance; /* Since there is no duration column in FAA2, I am ignoring that column here*/
+104        run;
+NOTE: There were 59 observations read from the data set WORK.FAA.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.FAA_UNIQUE has 59 observations and 8 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+105
+106        /*Delete abnormal observations*/
+107        Data FAA_unique_clean;
+108        Set FAA_unique;
+109        IF duration < 40 and duration ^=.  then delete;
+110        IF height < 6 and height ^=.  then delete;
+111        IF speed_ground < 30 and speed_ground ^=.  then delete;
+112        IF speed_ground > 140 then delete;
+113        IF speed_air < 30 and speed_air ^=.  then delete;
+114        IF speed_air > 140 then delete;
+115        IF distance > 6000 then delete;
+116        Run;
+
+NOTE: There were 59 observations read from the data set WORK.FAA_UNIQUE.
+NOTE: The data set WORK.FAA_UNIQUE_CLEAN has 57 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+117        /*Correlation analysis on FAA_unique_clean data*/
+118        proc corr data = faa_unique_clean;
+119        var duration no_pasg speed_ground speed_air height pitch distance;
+120        title Pairwise correlation coefficients for all variables;
+121        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+122
+123        proc corr data = faa_unique_clean;
+124        by aircraft;
+125        var duration no_pasg speed_ground speed_air height pitch distance;
+126        title Pairwise correlation coefficients for all variables;
+127        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+128
+129        /*ttest by aircraft*/
+130
+131        PROC TTEST DATA=faa_unique_clean;
+132        CLASS aircraft;
+133        VAR distance;
+134        TITLE TTEST FOR COMPARING THE MEANS OF landing distance by aircraft make;
+135        RUN;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.29 seconds
+      
+
+136
+137        /*Chapter 3 code : Statistical modeling */
+138
+139        /*create new table with binary values for aircraft*/
+140        data FAA_final;
+141        set faa_unique_clean;
+142        IF aircraft = 'airbus' then aircraft_mk = 0;
+143        ELSE aircraft_mk = 1;
+144        Run;
+
+NOTE: There were 57 observations read from the data set WORK.FAA_UNIQUE_CLEAN.
+NOTE: The data set WORK.FAA_FINAL has 57 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+145        PROC print data=FAA_final;
+146        Run;
+
+NOTE: There were 57 observations read from the data set WORK.FAA_FINAL.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+147
+148        /*regression model*/
+149
+150        proc reg data = faa_final;
+151        model distance = aircraft_mk speed_air height pitch / r ;
+152        title Regression analysis of distance to risk factors;
+153        output out=diagnostics r=residual; /*model checking*/
+154        run;
+155
+156        proc reg data = faa_final;
+NOTE: The data set WORK.DIAGNOSTICS has 57 observations and 10 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157        model distance = aircraft_mk speed_air height / vif ;
+158        title Regression analysis of distance to risk factors;
+159        output out=diagnostics r=residual; /*model checking*/
+160        run;
+NOTE: The data set WORK.DIAGNOSTICS has 57 observations and 10 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
