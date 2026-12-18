@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-18T06:54:45.135744Z",
+  "_captured_run_id": "r_1b7360a17add4e248a2473f7899b5a62",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FAA1 has 44 observations and 8 variables.",
+    "NOTE: The data set WORK.FAA2 has 16 observations and 7 variables.",
+    "NOTE: There were 44 observations read from the data set WORK.FAA1.",
+    "NOTE: There were 16 observations read from the data set WORK.FAA2."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

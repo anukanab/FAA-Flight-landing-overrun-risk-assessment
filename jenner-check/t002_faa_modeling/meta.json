@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_faa_modeling",
+  "source_file": "FAA.sas",
+  "source_blob_sha": "06b8a8a1a3016d90920c6fcd46623f06ab952859",
+  "source_commit": "6caa36307dad70b7421eb7f94fff39b3943ed4dd",
+  "notes": "Chapters 2-3 of FAA.sas on the same sample: PROC CORR (overall and by aircraft), PROC TTEST by aircraft, the aircraft_mk dummy and both PROC REG models. Same inline sample rows replace PROC IMPORT; plots and the final diagnostics TTEST are not part of this bundle."
+}
